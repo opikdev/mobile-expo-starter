@@ -1,0 +1,93 @@
+{
+  "name": "mobile-expo-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "iOS and Android app in Expo with accounts, secure sessions, and a sample API, that runs with one command",
+  "license": "MIT",
+  "type": "module",
+  "main": "expo-router/entry",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.ts",
+    "build": "expo export --platform all --clear",
+    "format": "biome check --write .",
+    "lint": "biome check .",
+    "typecheck": "expo customize tsconfig.json && tsc --noEmit",
+    "test": "jest",
+    "test:e2e": "playwright test",
+    "test:phone": "node scripts/test-phone.ts",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && expo install --check && .agents/check.sh",
+    "eas-build-pre-install": "node scripts/check-release.ts"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.9",
+    "expo": "~58.1.5",
+    "expo-constants": "~58.0.16",
+    "expo-crypto": "~58.0.9",
+    "expo-file-system": "~58.0.18",
+    "expo-font": "~58.0.12",
+    "expo-linking": "~58.0.18",
+    "expo-network": "~58.0.6",
+    "expo-router": "~58.1.2",
+    "expo-secure-store": "~58.0.4",
+    "expo-splash-screen": "~58.0.16",
+    "expo-status-bar": "~58.0.6",
+    "expo-symbols": "~58.0.5",
+    "expo-system-ui": "~58.0.7",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-web": "^0.21.4",
+    "react-native-worklets": "0.13.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.66.1",
+    "@testing-library/react-native": "^14.1.1",
+    "@types/jest": "30.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "~19.3.4",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.18",
+    "typescript": "~6.0.3"
+  },
+  "jest": {
+    "projects": [
+      {
+        "displayName": "ios",
+        "preset": "jest-expo/ios",
+        "testMatch": [
+          "<rootDir>/test/**/*.test.{ts,tsx}"
+        ],
+        "setupFilesAfterEnv": [
+          "./test/setup.ts"
+        ],
+        "transformIgnorePatterns": [
+          "node_modules/(?!(.pnpm|(jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|standard-navigation))"
+        ]
+      },
+      {
+        "displayName": "android",
+        "preset": "jest-expo/android",
+        "testMatch": [
+          "<rootDir>/test/**/*.test.tsx"
+        ],
+        "setupFilesAfterEnv": [
+          "./test/setup.ts"
+        ],
+        "transformIgnorePatterns": [
+          "node_modules/(?!(.pnpm|(jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|standard-navigation))"
+        ]
+      }
+    ]
+  }
+}

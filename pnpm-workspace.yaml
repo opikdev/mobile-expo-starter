@@ -1,0 +1,7 @@
+allowBuilds:
+  "@parcel/watcher": false
+# React Native asks for its own version, but nothing else holds pnpm to it.
+overrides:
+  "@react-native/metro-config": 0.88.2
+  # Fixes GHSA-wp8c-jm64-5g84. Comes with jest-expo, for web tests that this app doesn't use.
+  parse5: ^8.1.1

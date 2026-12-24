@@ -1,0 +1,61 @@
+# Signs in, then adds, changes, and deletes a note, against the sample API.
+appId: ${APP_ID}
+---
+# A new title each time, so an earlier run can't confuse this one.
+- evalScript: ${output.title = 'Buy milk ' + Date.now()}
+- stopApp
+# iOS asks before it opens a link in an app other than Expo Go.
+- openLink: ${APP_URL}
+- runFlow:
+    when:
+      visible: "Open in .*"
+    commands:
+      - tapOn: "Open"
+- extendedWaitUntil:
+    visible: "Email|New note"
+    # The first start builds the app's code, which takes a while.
+    timeout: 180000
+# Starts signed out, also after a run that stopped halfway.
+- runFlow:
+    when:
+      visible: "New note"
+    commands:
+      - tapOn: "Settings"
+      - tapOn: "Sign out"
+- tapOn:
+    id: "Email"
+- inputText: "demo@example.com"
+- tapOn:
+    id: "Password"
+- inputText: "demo-password-123"
+- pressKey: Enter
+# iOS offers to save the password.
+- runFlow:
+    when:
+      visible: "Not Now"
+    commands:
+      - tapOn: "Not Now"
+- extendedWaitUntil:
+    visible: "New note"
+    timeout: 20000
+- tapOn: "New note"
+- tapOn:
+    id: "Title"
+- inputText: ${output.title}
+- tapOn:
+    id: "Note"
+- inputText: "Two litres"
+- tapOn: "Save"
+- assertVisible: "${output.title}.*"
+- tapOn: "${output.title}.*"
+- assertVisible: "Delete note"
+- tapOn: "Delete note"
+- tapOn: "Delete"
+- extendedWaitUntil:
+    visible: "New note"
+    timeout: 10000
+- assertNotVisible: "${output.title}.*"
+- tapOn: "Settings"
+- assertVisible: "Signed in as demo@example.com"
+- tapOn: "Sign out"
+- assertVisible: "Create an account"
