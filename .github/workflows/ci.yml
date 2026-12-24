@@ -79,13 +79,18 @@ jobs:
       - uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 35
-          target: google_apis
+          # Without Google's apps, which overload the emulator while it starts.
+          target: default
           arch: x86_64
           profile: pixel_7
+          cores: 4
           disable-animations: true
-          # On a busy machine, "isn't responding" messages from other apps can cover the app.
+          # Messages that another app isn't responding would cover the app. Android only reads this
+          # setting when its display changes, so switch dark mode on and off.
           script: |
             adb shell settings put global hide_error_dialogs 1
+            adb shell cmd uimode night yes
+            adb shell cmd uimode night no
             pnpm test:phone android
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
