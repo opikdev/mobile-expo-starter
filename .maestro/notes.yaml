@@ -3,14 +3,19 @@ appId: ${APP_ID}
 ---
 # A new title each time, so an earlier run can't confuse this one.
 - evalScript: ${output.title = 'Buy milk ' + Date.now()}
-- stopApp
-# iOS asks before it opens a link in an app other than Expo Go.
-- openLink: ${APP_URL}
+# Expo has just opened the app. Android's Expo Go closes itself if it's stopped and opened again here.
 - runFlow:
     when:
-      visible: "Open in .*"
+      platform: iOS
     commands:
-      - tapOn: "Open"
+      - stopApp
+      - openLink: ${APP_URL}
+      # iOS asks before it opens a link in another app.
+      - runFlow:
+          when:
+            visible: "Open in .*"
+          commands:
+            - tapOn: "Open"
 - extendedWaitUntil:
     visible: "Email|New note"
     # The first start builds the app's code, which takes a while.

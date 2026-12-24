@@ -83,7 +83,10 @@ jobs:
           arch: x86_64
           profile: pixel_7
           disable-animations: true
-          script: pnpm test:phone android
+          # On a busy machine, "isn't responding" messages from other apps can cover the app.
+          script: |
+            adb shell settings put global hide_error_dialogs 1
+            pnpm test:phone android
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
