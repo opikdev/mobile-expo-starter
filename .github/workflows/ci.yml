@@ -49,10 +49,6 @@ jobs:
   android:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        attempt: [1, 2, 3, 4, 5, 6]
     env:
       MAESTRO_VERSION: 2.14.0
       MAESTRO_SHA256: 8ec4d45b57d8fe1cabac5063fba93fe8badd1b0768a01918be2c192b28b96500
@@ -92,15 +88,13 @@ jobs:
           # Stops messages that another app isn't responding, which would cover the app. Android only
           # reads this setting when its display changes, so switch dark mode on and off.
           script: |
-            adb logcat -d | grep -E "ANR in" || true
-            date -u
             adb shell settings put global hide_error_dialogs 1
             adb shell cmd uimode night yes
             adb shell cmd uimode night no
             pnpm test:phone android
-      - if: always()
+      - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: maestro-report-${{ matrix.attempt }}
+          name: maestro-report
           path: ~/.maestro/tests/
           retention-days: 7
