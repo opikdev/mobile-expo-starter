@@ -31,6 +31,8 @@ pnpm dev
 
 Connect the phone to the same Wi-Fi as your computer, and scan the code in the terminal. Then sign in as `demo@example.com` with the password `demo-password-123`.
 
+If the Wi-Fi blocks this, connect an Android phone with a USB cable and run `pnpm dev --android --localhost`. It needs [adb](https://developer.android.com/tools/adb) and USB debugging.
+
 No phone at hand? Press `i` for the iOS Simulator, which needs Xcode, `a` for an Android emulator, which needs Android Studio, or `w` for a preview in the browser.
 
 ## Start your own project
