@@ -79,15 +79,17 @@ jobs:
       - uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 35
-          # Without Google's apps, which overload the emulator while it starts.
+          # Without Google's apps, so it starts faster.
           target: default
           arch: x86_64
           profile: pixel_7
           cores: 4
           disable-animations: true
-          # Messages that another app isn't responding would cover the app. Android only reads this
-          # setting when its display changes, so switch dark mode on and off.
+          # Stops messages that another app isn't responding, which would cover the app. Android only
+          # reads this setting when its display changes, so switch dark mode on and off.
           script: |
+            adb logcat -d | grep -E "ANR in" || true
+            date -u
             adb shell settings put global hide_error_dialogs 1
             adb shell cmd uimode night yes
             adb shell cmd uimode night no

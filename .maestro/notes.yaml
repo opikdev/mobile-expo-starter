@@ -16,6 +16,13 @@ appId: ${APP_ID}
             visible: "Open in .*"
           commands:
             - tapOn: "Open"
+# A slow emulator's home screen can freeze while it starts, and its message covers the app.
+- runFlow:
+    when:
+      platform: Android
+      visible: ".*isn't responding"
+    commands:
+      - tapOn: "Close app"
 - extendedWaitUntil:
     visible: "Email|New note"
     # The first start builds the app's code, which takes a while.
