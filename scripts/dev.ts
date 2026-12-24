@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { createServer } from 'node:net';
@@ -37,6 +37,18 @@ const api = env.EXPO_PUBLIC_API_URL
   ? undefined
   : await startSampleApi({ host: '0.0.0.0', ...(!fresh && { file: '.data/sample-api.json' }) });
 if (api) env.EXPO_PUBLIC_SAMPLE_API_PORT = String(api.port);
+
+// Over the cable, Android reaches this computer without a network. Expo only does this for its own port.
+if (api && args.includes('--localhost') && args.includes('--android')) {
+  const { ANDROID_HOME } = process.env;
+  const adb = ANDROID_HOME ? `${ANDROID_HOME}/platform-tools/adb` : 'adb';
+  const { status } = spawnSync(adb, ['reverse', `tcp:${api.port}`, `tcp:${api.port}`], {
+    stdio: ['ignore', 'ignore', 'inherit'],
+  });
+  if (status !== 0) {
+    throw new Error('Connect one Android phone or start one emulator, and set ANDROID_HOME.');
+  }
+}
 
 const cli = createRequire(import.meta.url).resolve('expo/bin/cli');
 const expo = spawn(

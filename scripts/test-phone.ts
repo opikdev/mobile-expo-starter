@@ -8,7 +8,9 @@ if (spawnSync('maestro', ['--version']).error) {
   throw new Error('Install Maestro first: https://docs.maestro.dev/getting-started');
 }
 
-const dev = spawn('node', ['scripts/dev.ts', '--fresh', `--${platform}`], {
+// An emulator's own network can take minutes to work, so don't depend on it.
+const connection = platform === 'android' ? ['--localhost'] : [];
+const dev = spawn('node', ['scripts/dev.ts', '--fresh', `--${platform}`, ...connection], {
   stdio: ['ignore', 'pipe', 'inherit'],
 });
 let output = '';
